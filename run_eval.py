@@ -339,7 +339,42 @@ def compare(path_a: str, path_b: str) -> int:
     вердикт (поле "cases": id і passed). Код повернення:
       0 — порівнювані: set_hash однаковий і різниться не більше однієї умови;
       1 — не порівнювані."""
-    raise NotImplementedError("КРОК 6: compare() ще не написано")
+    a = json.loads(Path(path_a).read_text(encoding="utf-8"))
+    b = json.loads(Path(path_b).read_text(encoding="utf-8"))
+    print(f"A: {path_a}\nB: {path_b}")
+    print(f"{'поле':<16} {'A':<22} {'B':<22}")
+    differ = []
+    for field in VERSION_FIELDS:
+        va, vb = a.get(field), b.get(field)
+        mark = ""
+        if field in CONDITIONS and va != vb:
+            differ.append(field)
+            mark = "  <- різне"
+        elif field == "elapsed":
+            mark = "  (наслідок, не умова)"
+        print(f"{field:<16} {str(va):<22} {str(vb):<22}{mark}")
+    print(f"{'passed/failed':<16} {str(a.get('passed'))+'/'+str(a.get('failed')):<22} "
+          f"{str(b.get('passed'))+'/'+str(b.get('failed')):<22}")
+
+    va = {c["id"]: c.get("passed") for c in a.get("cases", [])}
+    vb = {c["id"]: c.get("passed") for c in b.get("cases", [])}
+    flipped = [cid for cid in va if cid in vb and va[cid] != vb[cid]]
+    only = sorted(set(va) ^ set(vb))
+    print(f"кейси, що змінили вердикт: {len(flipped)}")
+    for cid in flipped:
+        print(f"  {cid:<14} {'pass' if va[cid] else 'FAIL'} -> {'pass' if vb[cid] else 'FAIL'}")
+    if only:
+        print(f"кейси лише в одному записі: {', '.join(only)}")
+
+    if a.get("set_hash") != b.get("set_hash"):
+        print("не порівнювані: set_hash різний — це різні набори кейсів")
+        return 1
+    if len(differ) > 1:
+        print(f"не порівнювані: різняться {len(differ)} умови ({', '.join(differ)})")
+        return 1
+    print("порівнювані: " + (f"різниться одна умова — {differ[0]}" if differ
+                             else "умови однакові (замір шуму)"))
+    return 0
 
 
 
