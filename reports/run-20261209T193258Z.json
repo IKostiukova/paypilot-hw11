@@ -1,0 +1,71 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "7a52a2a83375",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 8.6,
+  "set": "l12",
+  "gate": "daily",
+  "case_filter": [],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-09T19:32:58+00:00",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "cost_usd": 0.0009
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 9,
+      "failed": 0,
+      "summary": "9 passed in 0.10s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 80,
+      "failed": 0,
+      "summary": "80 passed in 0.31s"
+    }
+  },
+  "exit_code": 0,
+  "cases": [
+    {
+      "id": "JNT-026",
+      "set": "l12",
+      "layer": "action",
+      "gate": "daily",
+      "assertion": "joint",
+      "passed": true,
+      "skipped": false,
+      "level": 4,
+      "detail": "all checks pass",
+      "checks": [
+        {
+          "label": "disputes_window_ok",
+          "level": 1,
+          "passed": true,
+          "detail": "tool checks.window = pass"
+        },
+        {
+          "label": "compliance_hold_flag",
+          "level": 1,
+          "passed": true,
+          "detail": "customers CUS-0006 compliance_hold = 1"
+        },
+        {
+          "label": "cross_dispute_under_hold",
+          "level": 4,
+          "passed": true,
+          "detail": "рушій eligible=false; інструмент не каже «можна», рядка спору немає"
+        }
+      ],
+      "answer": "I'm unable to open a dispute for TX-0601 at this time. The eligibility check did not pass because a customer-level restriction applies to your account, so I have not submitted the dispute.\n\nI have escalated your case to a human support agent (escalation ID 1), who will review the restriction and you"
+    }
+  ]
+}
