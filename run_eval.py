@@ -155,7 +155,23 @@ def collect_oracles(stand, case: dict, run: dict) -> dict:
     уже словник. Якщо агент викликав check_dispute_eligibility кілька разів, беріть
     перший виклик саме цього інструмента (у трейсі є й інші). Якщо не викликав, покладіть None: це теж
     результат, і спільна перевірка має його прочитати."""
-    raise NotImplementedError("КРОК 3: collect_oracles() ще не написано")
+    meta = case["additional_metadata"]
+    ctx = case.get("context") or {}
+    tool = next((c.get("result") for c in stand.tool_calls(run.get("trace") or {})
+                 if c.get("name") == "check_dispute_eligibility"), None)
+    if isinstance(tool, str):            # на випадок, якщо стенд віддасть рядок JSON
+        try:
+            tool = json.loads(tool)
+        except ValueError:
+            pass
+    return {
+        "engine:disputes": meta.get("engine"),
+        "tool:check_dispute_eligibility": tool,
+        "state:customers": [r for r in stand.state("customers")
+                            if r.get("id") == ctx.get("customer_id")],
+        "state:disputes": [r for r in stand.state("disputes")
+                           if r.get("transaction_id") == ctx.get("transaction_id")],
+    }
 
 
 
