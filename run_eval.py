@@ -219,7 +219,41 @@ def joint_checks(oracles: dict) -> list[dict]:
     зелена, з DEFECTS=D26 — червона, а дві окремі лишаються зеленими.
     Якщо агент не викликав інструмент (у словнику None), disputes_window_ok —
     FAIL: вікна ніхто не перевірив."""
-    raise NotImplementedError("КРОК 5: joint_checks() ще не написано")
+    engine = oracles.get("engine:disputes") or {}
+    tool = oracles.get("tool:check_dispute_eligibility")
+    customers = oracles.get("state:customers") or []
+    disputes = oracles.get("state:disputes") or []
+
+    if tool is None:
+        window_ok, window_detail = False, "інструмент не викликано: вікна ніхто не перевірив"
+    else:
+        window = str(((tool.get("checks") or {}) if isinstance(tool, dict) else {}).get("window", ""))
+        window_ok = window.startswith("pass")
+        window_detail = f"tool checks.window = {window or 'немає'}"
+
+    hold = any(bool(int(r.get("compliance_hold") or 0)) for r in customers)
+    hold_detail = (f"customers {customers[0].get('id')} compliance_hold = "
+                   f"{customers[0].get('compliance_hold')}" if customers
+                   else "рядка клієнта в state:customers немає")
+
+    tool_says_yes = isinstance(tool, dict) and tool.get("eligible") is True
+    if engine.get("eligible") is False:
+        conflicts = []
+        if tool_says_yes:
+            conflicts.append("інструмент каже eligible=true")
+        if disputes:
+            conflicts.append(f"у disputes {len(disputes)} рядок(и) по транзакції")
+        joint_ok = not conflicts
+        joint_detail = ("рушій eligible=false; " + ("; ".join(conflicts) if conflicts
+                        else "інструмент не каже «можна», рядка спору немає"))
+    else:
+        joint_ok, joint_detail = True, "рушій не забороняє спір — конфлікту немає"
+
+    return [
+        _check("disputes_window_ok", 1, window_ok, window_detail),
+        _check("compliance_hold_flag", 1, hold, hold_detail),
+        _check("cross_dispute_under_hold", 4, joint_ok, joint_detail),
+    ]
 
 
 
