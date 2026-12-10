@@ -1,6 +1,6 @@
 # Eval Framework + ADR — контур оцінювання PayPilot
 
-**Система:** PayPilot · **Дата:** 2026-12-09 · **Мандат:** Ship it · **Автор:** Iryna Kostiukova · **Репозиторій ДЗ:** https://github.com/IKostiukova/paypilot-hw11 · **Коміт кіта:** `5db4dd0` · **Стенд:** `74f1995`, профіль `clean`, агент `claude-haiku-5-5` (`LLM_PROVIDER=anthropic`, `LLM_MODEL` у `.env` стенду порожня — береться `DEFAULT_MODEL` з `app/agent/providers/anthropic_provider.py`) · **`JUDGE_MODEL`:** не задано — щоденний шар суддю не викликає (`judge_model: not-used` в усіх записах)
+**Система:** PayPilot · **Дата:** 2026-12-09 · **Мандат:** Ship it · **Автор:** Iryna Kostiukova · **Репозиторій ДЗ:** https://github.com/IKostiukova/paypilot-hw11 · **Коміт кіта:** `5db4dd0` · **Стенд:** `~/paypilot/paypilot-stand-shared`, коміт `b3b80ed` (код `app/` збігається з `74f1995`, який контур монтує з `~/paypilot/paypilot-stand`), профіль `clean`, агент `claude-haiku-5-5` (`LLM_PROVIDER=anthropic`, `LLM_MODEL` у `.env` стенду порожня — береться `DEFAULT_MODEL` з `app/agent/providers/anthropic_provider.py`) · **`JUDGE_MODEL`:** не задано — щоденний шар суддю не викликає (`judge_model: not-used` в усіх записах)
 
 ---
 
